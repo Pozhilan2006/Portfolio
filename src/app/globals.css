@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium Dark Mode - Carbon Coal & Silver Platinum */
+  --background: hsl(0 0% 4.5%);
+  --foreground: hsl(0 0% 93%);
+  --primary: hsl(0 0% 98%);
+  --primary-hover: hsl(0 0% 88%);
+  --accent: hsl(30 4% 65%);
+  
+  --card: hsl(0 0% 7%);
+  --card-border: hsl(0 0% 12%);
+  --card-hover-border: hsl(0 0% 20%);
+  
+  --muted: hsl(0 0% 10%);
+  --muted-foreground: hsl(240 3% 62%);
+  --border: hsl(0 0% 12%);
+  
+  --grid-color: rgba(255, 255, 255, 0.015);
+  --radial-gradient: radial-gradient(circle 600px at 50% 200px, rgba(255, 255, 255, 0.015), transparent);
+  
+  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Code / Terminal syntax-highlight accent (Dark Mode) */
+  --code-green: hsl(142 60% 52%); /* Soft IDE green — readable on dark */
+
+  /* Contribution Calendar Level Colors (Dark Mode) */
+  --contrib-level-0: hsl(0 0% 8%);
+  --contrib-level-1: hsl(142 70% 12%);
+  --contrib-level-2: hsl(142 60% 24%);
+  --contrib-level-3: hsl(142 55% 36%);
+  --contrib-level-4: hsl(142 50% 50%);
+  --contrib-border: hsl(0 0% 14%);
+}
+
+:root.light {
+  /* Swiss Brutalist Light Mode - Warm Linen, Editorial Contrast & Sharp Shadows */
+  --background: hsl(36 28% 95.5%); /* Warm linen background */
+  --foreground: hsl(240 10% 4%);
+  --primary: hsl(0 0% 0%); /* Solid ink black */
+  --primary-hover: hsl(0 0% 18%);
+  --accent: hsl(15 65% 42%); /* Warm Rust Red accent */
+  
+  --card: hsl(0 0% 100%); /* Pure white surface */
+  --card-border: hsl(0 0% 0%); /* Solid black borders */
+  --card-hover-border: hsl(15 65% 42%); /* Rust red border */
+  
+  --muted: hsl(35 15% 91%);
+  --muted-foreground: hsl(240 4% 35%);
+  --border: hsl(0 0% 0%);
+  
+  --grid-color: rgba(0, 0, 0, 0.035);
+  --radial-gradient: radial-gradient(circle 600px at 50% 200px, rgba(176, 70, 37, 0.04), transparent);
+  
+  --card-shadow: 4px 4px 0px 0px hsl(0 0% 0%); /* Flat solid shadow */
+  --btn-shadow: 2px 2px 0px 0px hsl(0 0% 0%);
+
+  /* Code / Terminal syntax-highlight accent (Light Mode) */
+  --code-green: hsl(142 72% 26%); /* Deep forest green — WCAG AA on light */
+
+  /* Contribution Calendar Level Colors (Light Mode) */
+  --contrib-level-0: hsl(35 15% 88%);
+  --contrib-level-1: hsl(142 50% 75%);
+  --contrib-level-2: hsl(142 45% 58%);
+  --contrib-level-3: hsl(142 45% 42%);
+  --contrib-level-4: hsl(142 50% 28%);
+  --contrib-border: hsl(0 0% 0%);
+}
+
+@theme {
+  --color-bg: var(--background);
+  --color-fg: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-card-bg: var(--card);
+  --color-card-border: var(--card-border);
+  --color-card-hover-border: var(--card-hover-border);
+  --color-muted-bg: var(--muted);
+  --color-muted-fg: var(--muted-foreground);
+  --color-border-color: var(--border);
+  
+  --color-contrib-0: var(--contrib-level-0);
+  --color-contrib-1: var(--contrib-level-1);
+  --color-contrib-2: var(--contrib-level-2);
+  --color-contrib-3: var(--contrib-level-3);
+  --color-contrib-4: var(--contrib-level-4);
+  --color-contrib-border: var(--contrib-border);
+  --color-code-green: var(--code-green);
+  
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* View Transition API Circular Mask Wipe overrides */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 99999;
+}
+
+.light::view-transition-old(root) {
+  z-index: 99999;
+}
+
+.light::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Grid overlay background */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Glassmorphism panel refactored for the new design rules */
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+}
+
+:root.light .glass-panel {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.light .glass-panel:hover {
+  box-shadow: 6px 6px 0px 0px hsl(0 0% 0%);
+  transform: translate(-2px, -2px);
+}
+
+/* Typography Enhancements */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, var(--foreground) 30%, var(--primary) 70%, var(--accent) 100%);
+}
+
+.text-gradient-primary {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* Custom selection */
+::selection {
+  background: var(--primary);
+  color: var(--background);
+}
+
+/* Focus States */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
