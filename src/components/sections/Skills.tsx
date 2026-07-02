@@ -110,7 +110,7 @@ export default function Skills() {
               <div className="rounded bg-black/40 p-4 border border-border-color/30 font-mono text-[10px] text-muted-fg flex flex-col gap-1">
                 <p className="text-code-green font-bold">{`> sys.check_capabilities("${activeCategory.category.toLowerCase()}")`}</p>
                 <p className="text-code-green/70">{`[OK] Systems initialized. All components functional.`}</p>
-                <p>{`[INFO] Target environment profile matches modern European enterprise standards.`}</p>
+
               </div>
             </div>
           </div>

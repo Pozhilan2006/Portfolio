@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { personalInfo } from "@/data/portfolioData";
-import { ArrowRight, FileText, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import ParticleBackground from "../ParticleBackground";
 
@@ -83,7 +83,7 @@ export default function Hero() {
             {/* Call to Actions */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+                className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center"
             >
               <Link
                 href="#projects"
@@ -99,14 +99,6 @@ export default function Hero() {
                 <Mail className="h-4 w-4" />
                 Contact Me
               </Link>
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="inline-flex items-center justify-center h-12 px-6 rounded-lg border border-border-color bg-card-bg/30 text-xs font-mono font-medium text-fg hover:bg-card-bg hover:border-primary/30 transition-all gap-2"
-              >
-                <FileText className="h-4 w-4" />
-                Download Resume
-              </a>
             </motion.div>
 
             {/* Tech badges footer */}
@@ -144,7 +136,7 @@ export default function Hero() {
                 <div className="h-full w-full rounded-full overflow-hidden relative">
                   <img
                     src="/profile.jpg"
-                    alt="Pozhilan A"
+                    alt="Pozhilan"
                     className="object-cover h-full w-full transition-transform duration-300"
                   />
                 </div>

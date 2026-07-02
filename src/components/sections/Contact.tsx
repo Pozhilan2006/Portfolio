@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { personalInfo } from "@/data/portfolioData";
-import { Mail, Linkedin, Github, MapPin, Send, CheckCircle, AlertCircle, FileText } from "lucide-react";
+import { Mail, Linkedin, Github, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Contact() {
@@ -122,21 +122,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Resume Callout Card */}
-            <div className="glass-panel rounded-xl p-6 border-l-2 border-l-primary">
-              <h4 className="text-sm font-bold text-fg mb-1">Looking for a PDF copy?</h4>
-              <p className="text-xs text-muted-fg leading-relaxed mb-4">
-                Download the complete professional resume optimized for parsing systems.
-              </p>
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-primary text-xs font-mono font-medium text-bg hover:bg-primary-hover transition-colors gap-2 shadow-sm"
-              >
-                <FileText className="h-4 w-4" />
-                Download Resume
-              </a>
-            </div>
+
           </div>
 
           {/* Form Content Area */}

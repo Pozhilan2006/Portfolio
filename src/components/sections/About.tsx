@@ -79,7 +79,7 @@ export default function About() {
                         <div className="h-full w-full rounded-lg overflow-hidden relative">
                           <img
                             src="/profile.jpg"
-                            alt="Pozhilan A"
+                            alt="Pozhilan"
                             className="object-cover h-full w-full group-hover:scale-105 transition-transform duration-300"
                           />
                         </div>

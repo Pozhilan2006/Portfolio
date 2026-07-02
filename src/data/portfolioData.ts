@@ -79,7 +79,7 @@ export interface BlogPost {
 }
 
 export const personalInfo = {
-  name: "Pozhilan A",
+  name: "Pozhilan",
   title: "Building Practical Software & AI Systems",
   subTitle: "Coimbatore, India. Focusing on backend APIs, data scraping scripts, and web interfaces built through hands-on project experimentation.",
   bio: "My path into software engineering started with curiosity about how data gets processed, cleaned, and used in real applications. Studying Artificial Intelligence and Machine Learning at Rathinam College of Arts and Science gave me a theoretical framework, but I wanted to see how code runs in production. I spent my time writing full-stack code, script automation, and debugging APIs. I prefer learning by building—whether that means writing a Python scraper to collect component documentation, or connecting client applications with Web3 smart contracts. I focus on writing straightforward, maintainable code to solve everyday technical challenges.",
